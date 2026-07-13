@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOLTRO — Design System · Locação de Motos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Iceland&family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   VOLTRO · DESIGN TOKENS
+   ============================================================ */
+:root{
+  /* --- CORES · Paleta principal --- */
+  --cyan:        #00FEFC;   /* Neon Cyan — acento da marca (RGB 0,254,252) */
+  --cyan-deep:   #018E8C;   /* Deep Cyan — versão acessível p/ texto sobre branco */
+  --cyan-soft:   #073C3C;   /* Cyan escuro — fundos sutis, hovers */
+
+  /* --- CORES · Base (secundária) --- */
+  --black:       #000000;   /* Fundo principal */
+  --surface-1:   #0C0D10;   /* Superfície elevada (cards escuros) */
+  --surface-2:   #15171C;   /* Superfície 2 (inputs, hovers) */
+  --white:       #FFFFFF;   /* Contraste / superfície clara */
+
+  /* --- CORES · Suporte (neutros) --- */
+  --border:      #24262E;   /* Bordas e divisores */
+  --text-1:      #FFFFFF;   /* Texto primário (sobre escuro) */
+  --text-2:      #B8BCC6;   /* Texto secundário */
+  --text-3:      #6E727E;   /* Texto muted / placeholders */
+  --ink:         #0C0D10;   /* Texto sobre superfícies claras */
+
+  /* --- CORES · Semânticas (usabilidade) --- */
+  --success:     #00E58C;
+  --warning:     #FFC24B;
+  --danger:      #FF4D5E;
+  --info:        var(--cyan);
+
+  /* --- TIPOGRAFIA --- */
+  --font-display: 'Iceland', sans-serif;        /* marca / hero */
+  --font-head:    'Chakra Petch', sans-serif;   /* títulos + UI */
+  --font-body:    'Inter', sans-serif;          /* corpo + leitura */
+
+  /* --- ARREDONDAMENTO --- */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+
+  /* --- SOMBRAS / GLOW --- */
+  --shadow-1: 0 2px 8px rgba(0,0,0,.4);
+  --shadow-2: 0 12px 32px rgba(0,0,0,.55);
+  --glow:     0 0 24px rgba(0,254,252,.35);
+  --glow-strong: 0 0 0 1px rgba(0,254,252,.4), 0 0 28px rgba(0,254,252,.45);
+
+  /* --- ESPAÇAMENTO (grid 8px) --- */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px;
+  --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  color:var(--text-1);
+  font-family:var(--font-body);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:var(--s-8);
+}
+
+/* Layout wrapper */
+.wrap{max-width:1080px;margin:0 auto;padding:0 var(--s-5)}
+.section{padding:var(--s-8) 0;border-top:1px solid var(--border)}
+.section:first-of-type{border-top:none}
+
+/* Eyebrow + section title */
+.eyebrow{
+  font-family:var(--font-head);
+  font-size:.75rem;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:var(--s-3);font-weight:600;
+}
+.section h2{
+  font-family:var(--font-display);
+  font-size:2.4rem;letter-spacing:.06em;text-transform:uppercase;
+  font-weight:400;margin-bottom:var(--s-2);
+}
+.section .lead{color:var(--text-2);max-width:60ch;margin-bottom:var(--s-6)}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;overflow:hidden;
+  padding:var(--s-8) 0 var(--s-7);
+  background:
+    radial-gradient(120% 80% at 80% -10%, rgba(0,254,252,.12), transparent 55%),
+    var(--black);
+}
+.brand{display:flex;align-items:center;gap:var(--s-3);margin-bottom:var(--s-6)}
+.brand svg{filter:drop-shadow(var(--glow))}
+.brand .name{font-family:var(--font-display);font-size:2rem;letter-spacing:.14em}
+.brand .tag{font-family:var(--font-head);font-size:.62rem;letter-spacing:.42em;color:var(--cyan);text-transform:uppercase}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(2.6rem,7vw,4.6rem);line-height:.98;letter-spacing:.03em;
+  text-transform:uppercase;font-weight:400;max-width:16ch;
+}
+.hero h1 span{color:var(--cyan)}
+.hero p{color:var(--text-2);max-width:52ch;margin-top:var(--s-4);font-size:1.05rem}
+
+/* ============================================================
+   CORES
+   ============================================================ */
+.swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:var(--s-4)}
+.swatch{
+  border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;
+  background:var(--surface-1);
+}
+.swatch .chip{height:96px;display:flex;align-items:flex-end;padding:var(--s-3)}
+.swatch .meta{padding:var(--s-3) var(--s-4) var(--s-4)}
+.swatch .meta .nm{font-family:var(--font-head);font-weight:600;font-size:.95rem}
+.swatch .meta .hex{color:var(--text-3);font-size:.8rem;font-variant-numeric:tabular-nums;margin-top:2px}
+.swatch .role{display:inline-block;font-size:.65rem;color:var(--text-3);margin-top:var(--s-2);
+  border:1px solid var(--border);padding:2px 8px;border-radius:var(--r-pill)}
+
+.pal-title{font-family:var(--font-head);font-weight:600;font-size:.8rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--text-3);margin:var(--s-6) 0 var(--s-3)}
+.pal-title:first-child{margin-top:0}
+
+/* ============================================================
+   TIPOGRAFIA
+   ============================================================ */
+.type-row{
+  display:flex;align-items:baseline;gap:var(--s-5);flex-wrap:wrap;
+  padding:var(--s-4) 0;border-bottom:1px solid var(--border);
+}
+.type-row .lbl{width:120px;flex-shrink:0;color:var(--text-3);font-size:.75rem;
+  font-family:var(--font-head);letter-spacing:.1em;text-transform:uppercase}
+.type-row .spec{margin-left:auto;color:var(--text-3);font-size:.72rem;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.t-h1{font-family:var(--font-display);font-size:3.2rem;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.t-h2{font-family:var(--font-display);font-size:2.2rem;letter-spacing:.05em;text-transform:uppercase;line-height:1.05}
+.t-h3{font-family:var(--font-head);font-weight:600;font-size:1.5rem}
+.t-h4{font-family:var(--font-head);font-weight:600;font-size:1.15rem;letter-spacing:.02em}
+.t-body{font-family:var(--font-body);font-size:1rem;color:var(--text-2)}
+.t-small{font-family:var(--font-body);font-size:.8rem;color:var(--text-3)}
+
+.font-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--s-4);margin-bottom:var(--s-6)}
+.font-card{border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s-5);background:var(--surface-1)}
+.font-card .aa{font-size:3.4rem;line-height:1;margin-bottom:var(--s-3)}
+.font-card .fn{font-family:var(--font-head);font-weight:600;font-size:1rem}
+.font-card .use{color:var(--text-3);font-size:.8rem;margin-top:2px}
+
+/* ============================================================
+   COMPONENTES · BOTÕES
+   ============================================================ */
+.demo{display:flex;gap:var(--s-3);flex-wrap:wrap;align-items:center;margin-bottom:var(--s-5)}
+
+.btn{
+  font-family:var(--font-head);font-weight:600;font-size:.95rem;letter-spacing:.02em;
+  border:none;border-radius:var(--r-md);padding:14px 26px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:var(--s-2);
+  transition:transform .12s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.btn:active{transform:translateY(1px)}
+
+.btn-primary{background:var(--cyan);color:var(--ink);box-shadow:var(--glow)}
+.btn-primary:hover{box-shadow:var(--glow-strong);transform:translateY(-1px)}
+
+.btn-secondary{background:transparent;color:var(--cyan);
+  box-shadow:inset 0 0 0 1.5px var(--cyan)}
+.btn-secondary:hover{background:var(--cyan-soft)}
+
+.btn-ghost{background:transparent;color:var(--text-2);box-shadow:inset 0 0 0 1px var(--border)}
+.btn-ghost:hover{background:var(--surface-2);color:var(--text-1)}
+
+.btn-disabled{background:var(--surface-2);color:var(--text-3);cursor:not-allowed;box-shadow:none}
+.btn-lg{padding:18px 34px;font-size:1.05rem;border-radius:var(--r-lg)}
+.btn-sm{padding:9px 16px;font-size:.82rem}
+
+/* ============================================================
+   COMPONENTES · INPUTS
+   ============================================================ */
+.form{max-width:420px}
+.field{margin-bottom:var(--s-4)}
+.field label{display:block;font-family:var(--font-head);font-size:.82rem;font-weight:500;
+  letter-spacing:.04em;margin-bottom:var(--s-2);color:var(--text-2)}
+.field input,.field select{
+  width:100%;font-family:var(--font-body);font-size:1rem;color:var(--text-1);
+  background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-md);
+  padding:14px 16px;transition:border .18s ease, box-shadow .18s ease;
+}
+.field input::placeholder{color:var(--text-3)}
+.field input:focus,.field select:focus{
+  outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,254,252,.18)
+}
+.field input.error{border-color:var(--danger);box-shadow:0 0 0 3px rgba(255,77,94,.15)}
+.field .hint{font-size:.78rem;color:var(--text-3);margin-top:6px}
+.field .msg-error{font-size:.78rem;color:var(--danger);margin-top:6px}
+
+/* ============================================================
+   COMPONENTES · CARDS
+   ============================================================ */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:var(--s-5)}
+.moto-card{
+  border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;
+  background:var(--surface-1);transition:transform .18s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.moto-card:hover{transform:translateY(-4px);border-color:rgba(0,254,252,.4);box-shadow:var(--shadow-2),var(--glow)}
+.moto-card .thumb{
+  height:150px;display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(120% 120% at 50% 0%, rgba(0,254,252,.14), transparent 60%),
+    var(--surface-2);
+}
+.moto-card .thumb svg{opacity:.9}
+.moto-card .body{padding:var(--s-5)}
+.moto-card .badge{display:inline-block;font-family:var(--font-head);font-size:.66rem;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);
+  border:1px solid rgba(0,254,252,.35);border-radius:var(--r-pill);padding:3px 10px;margin-bottom:var(--s-3)}
+.moto-card h4{font-family:var(--font-head);font-weight:600;font-size:1.2rem;margin-bottom:4px}
+.moto-card .desc{color:var(--text-2);font-size:.88rem;margin-bottom:var(--s-4)}
+.moto-card .price{display:flex;align-items:baseline;gap:6px;margin-bottom:var(--s-4)}
+.moto-card .price .val{font-family:var(--font-display);font-size:2rem;color:var(--cyan)}
+.moto-card .price .per{color:var(--text-3);font-size:.82rem}
+
+/* ============================================================
+   ESTÉTICA · TOKENS
+   ============================================================ */
+.token-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s-4)}
+.token{border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--s-4);background:var(--surface-1);text-align:center}
+.token .box{height:56px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:var(--s-3)}
+.token .nm{font-family:var(--font-head);font-weight:600;font-size:.85rem}
+.token .vl{color:var(--text-3);font-size:.75rem;font-variant-numeric:tabular-nums}
+
+.shadow-demo{display:flex;gap:var(--s-6);flex-wrap:wrap;margin-top:var(--s-4)}
+.shadow-box{width:120px;height:80px;border-radius:var(--r-lg);background:var(--surface-1);
+  display:flex;align-items:flex-end;justify-content:center;padding:8px;font-size:.72rem;color:var(--text-3)}
+
+.space-demo{display:flex;align-items:flex-end;gap:var(--s-4);flex-wrap:wrap;margin-top:var(--s-4)}
+.space-bar{background:var(--cyan);border-radius:2px;width:32px}
+.space-bar+.sl{font-size:.68rem;color:var(--text-3);text-align:center}
+.space-item{display:flex;flex-direction:column;align-items:center;gap:6px}
+
+/* utility */
+.note{background:var(--cyan-soft);border:1px solid rgba(0,254,252,.25);border-radius:var(--r-md);
+  padding:var(--s-4) var(--s-5);color:var(--text-2);font-size:.9rem;margin-top:var(--s-5)}
+.note strong{color:var(--cyan)}
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+        <path d="M6 10 L24 40 L42 10 Z" fill="#00FEFC"/>
+        <path d="M24 22 L24 40" stroke="#000" stroke-width="4"/>
+        <path d="M16 20 L24 28 L32 20" stroke="#000" stroke-width="4" fill="none"/>
+      </svg>
+      <div>
+        <div class="name">VOLTRO</div>
+        <div class="tag">Locação de Motos</div>
+      </div>
+    </div>
+    <h1>Sua próxima <span>rota</span> começa aqui.</h1>
+    <p>Base do Design System extraída da identidade visual VOLTRO e adaptada para uma landing page de locação de motos, com foco em legibilidade e clareza de ação.</p>
+    <div style="margin-top:var(--s-6);display:flex;gap:12px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-lg">Alugar agora</button>
+      <button class="btn btn-secondary btn-lg">Ver modelos</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== CORES ===================== -->
+<section class="section" id="cores">
+  <div class="wrap">
+    <div class="eyebrow">01 · Fundamentos</div>
+    <h2>Cores</h2>
+    <p class="lead">O Neon Cyan é a única cor de destaque — usada com moderação sobre a base preta. O branco garante contraste e os neutros estruturam a interface. As cores semânticas dão feedback claro em formulários e reservas.</p>
+
+    <div class="pal-title">Principal</div>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="chip" style="background:#00FEFC"><span style="color:#000;font-family:var(--font-head);font-weight:700">Aa</span></div>
+        <div class="meta"><div class="nm">Neon Cyan</div><div class="hex">#00FEFC · rgb(0,254,252)</div>
+        <span class="role">Acento · CTAs · destaques</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#018E8C"><span style="color:#fff;font-family:var(--font-head);font-weight:700">Aa</span></div>
+        <div class="meta"><div class="nm">Deep Cyan</div><div class="hex">#018E8C</div>
+        <span class="role">Links/texto sobre branco (acessível)</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#073C3C"></div>
+        <div class="meta"><div class="nm">Cyan Soft</div><div class="hex">#073C3C</div>
+        <span class="role">Hover · fundos sutis</span></div>
+      </div>
+    </div>
+
+    <div class="pal-title">Secundária (base)</div>
+    <div class="swatch-grid">
+      <div class="swatch">
+        <div class="chip" style="background:#000000;border-bottom:1px solid var(--border)"></div>
+        <div class="meta"><div class="nm">Black</div><div class="hex">#000000</div><span class="role">Fundo principal</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#0C0D10"></div>
+        <div class="meta"><div class="nm">Surface 1</div><div class="hex">#0C0D10</div><span class="role">Cards escuros</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#15171C"></div>
+        <div class="meta"><div class="nm">Surface 2</div><div class="hex">#15171C</div><span class="role">Inputs · hovers</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#FFFFFF"><span style="color:#000;font-family:var(--font-head);font-weight:700">Aa</span></div>
+        <div class="meta"><div class="nm">White</div><div class="hex">#FFFFFF</div><span class="role">Contraste · texto</span></div>
+      </div>
+    </div>
+
+    <div class="pal-title">Suporte (neutros + semânticas)</div>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="chip" style="background:#24262E"></div>
+        <div class="meta"><div class="nm">Border</div><div class="hex">#24262E</div><span class="role">Bordas · divisores</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#B8BCC6"></div>
+        <div class="meta"><div class="nm">Text 2</div><div class="hex">#B8BCC6</div><span class="role">Texto secundário</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#6E727E"></div>
+        <div class="meta"><div class="nm">Text 3</div><div class="hex">#6E727E</div><span class="role">Muted · placeholder</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#00E58C"><span style="color:#000;font-family:var(--font-head);font-weight:700">✓</span></div>
+        <div class="meta"><div class="nm">Success</div><div class="hex">#00E58C</div><span class="role">Reserva confirmada</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#FFC24B"><span style="color:#000;font-family:var(--font-head);font-weight:700">!</span></div>
+        <div class="meta"><div class="nm">Warning</div><div class="hex">#FFC24B</div><span class="role">Atenção · pendências</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#FF4D5E"><span style="color:#fff;font-family:var(--font-head);font-weight:700">×</span></div>
+        <div class="meta"><div class="nm">Danger</div><div class="hex">#FF4D5E</div><span class="role">Erro de formulário</span></div></div>
+    </div>
+
+    <div class="note"><strong>Regra de usabilidade:</strong> texto ciano só sobre fundo escuro. Em áreas brancas (ex.: rodapé claro, e-mails), troque para <strong>Deep Cyan #018E8C</strong> para manter o contraste legível.</div>
+  </div>
+</section>
+
+<!-- ===================== TIPOGRAFIA ===================== -->
+<section class="section" id="tipografia">
+  <div class="wrap">
+    <div class="eyebrow">02 · Fundamentos</div>
+    <h2>Tipografia</h2>
+    <p class="lead">A identidade usa <strong style="color:var(--cyan)">Iceland</strong> — uma display futurista. Para uma landing usável, reservamos Iceland para o herói e títulos grandes, e adotamos duas fontes de apoio mais legíveis para UI e leitura corrida.</p>
+
+    <div class="font-cards">
+      <div class="font-card">
+        <div class="aa" style="font-family:var(--font-display);color:var(--cyan)">Aa</div>
+        <div class="fn">Iceland <span style="color:var(--text-3);font-weight:400">(da marca)</span></div>
+        <div class="use">Display · Hero · H1/H2 · números grandes</div>
+      </div>
+      <div class="font-card">
+        <div class="aa" style="font-family:var(--font-head)">Aa</div>
+        <div class="fn">Chakra Petch</div>
+        <div class="use">Similar à Iceland, porém legível · títulos, botões, labels</div>
+      </div>
+      <div class="font-card">
+        <div class="aa" style="font-family:var(--font-body)">Aa</div>
+        <div class="fn">Inter</div>
+        <div class="use">Corpo de texto · parágrafos · leitura longa</div>
+      </div>
+    </div>
+
+    <div class="type-row"><span class="lbl">H1 · Hero</span><span class="t-h1">Alugue sua moto</span><span class="spec">Iceland · 48–72px · 1.0</span></div>
+    <div class="type-row"><span class="lbl">H2 · Seção</span><span class="t-h2">Nossos modelos</span><span class="spec">Iceland · 32–40px · 1.05</span></div>
+    <div class="type-row"><span class="lbl">H3</span><span class="t-h3">Planos flexíveis</span><span class="spec">Chakra Petch 600 · 24px</span></div>
+    <div class="type-row"><span class="lbl">H4</span><span class="t-h4">Retirada rápida</span><span class="spec">Chakra Petch 600 · 18px</span></div>
+    <div class="type-row"><span class="lbl">Corpo</span><span class="t-body">Reserve em minutos e retire na loja mais próxima.</span><span class="spec">Inter 400 · 16px · 1.6</span></div>
+    <div class="type-row"><span class="lbl">Small · Caption</span><span class="t-small">*Sujeito a disponibilidade e análise de crédito.</span><span class="spec">Inter 400 · 13px</span></div>
+
+    <div class="note"><strong>Alternativas próximas à Iceland:</strong> Rajdhani, Michroma ou Orbitron. Todas mantêm o ar tech/condensado — escolha uma só para não competir com a display da marca.</div>
+  </div>
+</section>
+
+<!-- ===================== COMPONENTES ===================== -->
+<section class="section" id="componentes">
+  <div class="wrap">
+    <div class="eyebrow">03 · Componentes</div>
+    <h2>Botões</h2>
+    <p class="lead">Um botão primário por tela — o ciano com glow guia o olho para a ação principal (Alugar). Os demais estilos suportam ações secundárias sem competir.</p>
+    <div class="demo">
+      <button class="btn btn-primary">Alugar agora</button>
+      <button class="btn btn-secondary">Ver detalhes</button>
+      <button class="btn btn-ghost">Cancelar</button>
+      <button class="btn btn-disabled" disabled>Indisponível</button>
+    </div>
+    <div class="demo">
+      <button class="btn btn-primary btn-lg">Grande</button>
+      <button class="btn btn-primary">Padrão</button>
+      <button class="btn btn-primary btn-sm">Pequeno</button>
+    </div>
+
+    <h2 style="margin-top:var(--s-8)">Inputs de formulário</h2>
+    <p class="lead">Campos escuros com foco em ciano. Estados de erro em vermelho com mensagem explicativa — nunca só a cor, para acessibilidade.</p>
+    <div class="form">
+      <div class="field">
+        <label for="a">Retirada em</label>
+        <input id="a" type="text" placeholder="Cidade ou unidade">
+        <div class="hint">Selecione a loja mais próxima de você.</div>
+      </div>
+      <div class="field">
+        <label for="b">CNH (categoria A)</label>
+        <input id="b" type="text" class="error" value="123">
+        <div class="msg-error">Número de CNH inválido — deve conter 11 dígitos.</div>
+      </div>
+      <div class="field">
+        <label for="c">Período</label>
+        <select id="c">
+          <option>Diária</option><option>Semanal</option><option>Mensal</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" style="width:100%">Ver disponibilidade</button>
+    </div>
+
+    <h2 style="margin-top:var(--s-8)">Cards de modelo</h2>
+    <p class="lead">Cantos bem arredondados, borda sutil e glow ciano no hover. Preço em Iceland para reforçar a marca no ponto de decisão.</p>
+    <div class="card-grid">
+      <article class="moto-card">
+        <div class="thumb">
+          <svg width="90" height="60" viewBox="0 0 90 60" fill="none">
+            <circle cx="20" cy="45" r="11" stroke="#00FEFC" stroke-width="2.5"/>
+            <circle cx="70" cy="45" r="11" stroke="#00FEFC" stroke-width="2.5"/>
+            <path d="M20 45 L40 30 L58 30 L70 45" stroke="#00FEFC" stroke-width="2.5" fill="none"/>
+            <path d="M36 30 L48 22 L60 24" stroke="#00FEFC" stroke-width="2.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="badge">Urbana</span>
+          <h4>Voltro City</h4>
+          <p class="desc">Ágil e econômica para o dia a dia na cidade.</p>
+          <div class="price"><span class="val">R$59</span><span class="per">/ diária</span></div>
+          <button class="btn btn-primary" style="width:100%">Alugar</button>
+        </div>
+      </article>
+      <article class="moto-card">
+        <div class="thumb">
+          <svg width="90" height="60" viewBox="0 0 90 60" fill="none">
+            <circle cx="20" cy="45" r="11" stroke="#00FEFC" stroke-width="2.5"/>
+            <circle cx="70" cy="45" r="11" stroke="#00FEFC" stroke-width="2.5"/>
+            <path d="M20 45 L38 26 L60 26 L70 45" stroke="#00FEFC" stroke-width="2.5" fill="none"/>
+            <path d="M34 26 L50 18 L64 22" stroke="#00FEFC" stroke-width="2.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="badge">Trail</span>
+          <h4>Voltro Sky</h4>
+          <p class="desc">Versátil para estrada e trilhas leves.</p>
+          <div class="price"><span class="val">R$89</span><span class="per">/ diária</span></div>
+          <button class="btn btn-secondary" style="width:100%">Ver detalhes</button>
+        </div>
+      </article>
+      <article class="moto-card">
+        <div class="thumb">
+          <svg width="90" height="60" viewBox="0 0 90 60" fill="none">
+            <circle cx="20" cy="45" r="11" stroke="#00FEFC" stroke-width="2.5"/>
+            <circle cx="70" cy="45" r="11" stroke="#00FEFC" stroke-width="2.5"/>
+            <path d="M18 45 L42 32 L64 32 L72 45" stroke="#00FEFC" stroke-width="2.5" fill="none"/>
+            <path d="M40 32 L52 24 L66 26" stroke="#00FEFC" stroke-width="2.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="body">
+          <span class="badge">Premium</span>
+          <h4>Voltro Falcone</h4>
+          <p class="desc">Potência e conforto para longas viagens.</p>
+          <div class="price"><span class="val">R$149</span><span class="per">/ diária</span></div>
+          <button class="btn btn-secondary" style="width:100%">Ver detalhes</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ESTÉTICA ===================== -->
+<section class="section" id="estetica">
+  <div class="wrap">
+    <div class="eyebrow">04 · Fundamentos</div>
+    <h2>Estética</h2>
+    <p class="lead">Cantos arredondados, sombras discretas com um glow ciano reservado para destaque, e espaçamento em grade de 8px para ritmo consistente.</p>
+
+    <div class="pal-title">Border-radius</div>
+    <div class="token-grid">
+      <div class="token"><div class="box" style="border-radius:8px"></div><div class="nm">sm</div><div class="vl">8px · tags, inputs</div></div>
+      <div class="token"><div class="box" style="border-radius:12px"></div><div class="nm">md</div><div class="vl">12px · botões, campos</div></div>
+      <div class="token"><div class="box" style="border-radius:16px"></div><div class="nm">lg</div><div class="vl">16px · blocos</div></div>
+      <div class="token"><div class="box" style="border-radius:20px"></div><div class="nm">xl</div><div class="vl">20px · cards</div></div>
+      <div class="token"><div class="box" style="border-radius:999px"></div><div class="nm">pill</div><div class="vl">999px · badges</div></div>
+    </div>
+
+    <div class="pal-title">Sombras & Glow</div>
+    <div class="shadow-demo">
+      <div class="shadow-box" style="box-shadow:var(--shadow-1)">shadow-1</div>
+      <div class="shadow-box" style="box-shadow:var(--shadow-2)">shadow-2</div>
+      <div class="shadow-box" style="box-shadow:var(--glow)">glow</div>
+      <div class="shadow-box" style="box-shadow:var(--glow-strong)">glow-strong</div>
+    </div>
+
+    <div class="pal-title">Espaçamento · grade 8px</div>
+    <div class="space-demo">
+      <div class="space-item"><div class="space-bar" style="height:4px"></div><span class="sl">4</span></div>
+      <div class="space-item"><div class="space-bar" style="height:8px"></div><span class="sl">8</span></div>
+      <div class="space-item"><div class="space-bar" style="height:12px"></div><span class="sl">12</span></div>
+      <div class="space-item"><div class="space-bar" style="height:16px"></div><span class="sl">16</span></div>
+      <div class="space-item"><div class="space-bar" style="height:24px"></div><span class="sl">24</span></div>
+      <div class="space-item"><div class="space-bar" style="height:32px"></div><span class="sl">32</span></div>
+      <div class="space-item"><div class="space-bar" style="height:48px"></div><span class="sl">48</span></div>
+      <div class="space-item"><div class="space-bar" style="height:64px"></div><span class="sl">64</span></div>
+    </div>
+
+    <div class="note"><strong>Regra do glow:</strong> o brilho ciano é a assinatura da marca — reserve-o para o CTA principal e para o hover dos cards. Se tudo brilha, nada se destaca.</div>
+  </div>
+</section>
+
+</body>
+</html>
